@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The tiny pixel hamster at the top of github.com/heymuskann.
+"""The tiny pixel orange tabby cat at the top of github.com/radityama.
 
-It reads my public contribution graph, then draws the hamster twice, as pet-light.svg
+It reads my public contribution graph, then draws the cat twice, as pet-light.svg
 and pet-dark.svg, and the README shows the one that matches your GitHub theme.
-The hamster is the V-sign one from my X banner, as pixel art. It naps with just the
-top of its head showing until a commit drops in, pops up and gulps the next one, then
-talks: its mouth opens on every syllable while "hi, i'm muskan" fills a pixel speech
-bubble word by word. Its glasses drop on for "gtm engineer at supermemory", it hops,
+It naps with its ears and crown showing until a commit drops in, pops up and gulps
+the next one, then talks: its mouth opens on every syllable while "hi, i'm raditya"
+fills a pixel speech bubble word by word. Its glasses drop on for "software engineer
+building pensum", it hops, swishes its tail, twitches its ears and lifts a paw,
 blinks while you read, and ducks back down for a nap.
 
 The SVGs use CSS animation only, with the art and fonts inlined and no scripts, so
@@ -17,11 +17,11 @@ Standard library only; the art in art/ is drawn once, ahead of time.
 """
 import base64, datetime as dt, json, os, re, urllib.request
 
-USER = "heymuskann"
-JOINED = dt.date(2026, 4, 11)          # the day the account was made: the hamster's birthday
+USER = "radityama"
+JOINED = dt.date(2024, 1, 17)          # the day the account was made: the cat's birthday
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# supermemory's brand colours, plus the banner's own navy, ink and orange tile
+# the card's paper, navy ink and field blue, plus the banner's orange tile
 PAPER, NAVY, FIELD = "#F5F8FD", "#0A182F", "#0562EF"
 LSQ, LINE, GROUND = "#6D9EF2", "#9FBFF5", "#DBE6F5"
 WHITE = "#FFFFFF"
@@ -83,7 +83,7 @@ def plural(n, word):
     return f"{n:,} {word}" + ("" if n == 1 else "s")
 
 
-# ------------------------------------------------------------------ the hamster
+# ------------------------------------------------------------------ the cat
 ART = os.path.join(HERE, "art")
 GEO = json.load(open(os.path.join(ART, "geometry.json")))
 
@@ -95,11 +95,15 @@ def inline(name, kind):
 # a tiny pixel font for the speech bubble, 9 rows: 2 ascender, 5 x-height, 2 descender
 GLYPHS = {
     "a": ["....", "....", ".##.", "...#", ".###", "#..#", ".###", "....", "...."],
+    "b": ["#...", "#...", "###.", "#..#", "#..#", "#..#", "###.", "....", "...."],
+    "d": ["...#", "...#", ".###", "#..#", "#..#", "#..#", ".###", "....", "...."],
     "e": ["....", "....", ".##.", "#..#", "####", "#...", ".###", "....", "...."],
+    "f": [".##", "#...", "###", "#...", "#...", "#...", "#...", "...", "..."],
     "g": ["....", "....", ".###", "#..#", "#..#", "#..#", ".###", "...#", ".##."],
     "h": ["#...", "#...", "###.", "#..#", "#..#", "#..#", "#..#", "....", "...."],
     "i": ["#", ".", "#", "#", "#", "#", "#", ".", "."],
     "k": ["#...", "#...", "#..#", "#.#.", "##..", "#.#.", "#..#", "....", "...."],
+    "l": ["#..", "#..", "#..", "#..", "#..", "#..", ".##", "...", "..."],
     "m": [".....", ".....", "##.#.", "#.#.#", "#.#.#", "#.#.#", "#.#.#", ".....", "....."],
     "n": ["....", "....", "###.", "#..#", "#..#", "#..#", "#..#", "....", "...."],
     "o": ["....", "....", ".##.", "#..#", "#..#", "#..#", ".##.", "....", "...."],
@@ -108,6 +112,7 @@ GLYPHS = {
     "s": ["....", "....", ".###", "#...", ".##.", "...#", "###.", "....", "...."],
     "t": ["...", ".#.", "###", ".#.", ".#.", ".#.", ".##", "...", "..."],
     "u": ["....", "....", "#..#", "#..#", "#..#", "#..#", ".###", "....", "...."],
+    "w": [".....", ".....", "#...#", "#...#", "#.#.#", "#.#.#", "#.#.#", ".....", "....."],
     "y": ["....", "....", "#..#", "#..#", "#..#", "#..#", ".###", "...#", "###."],
     "z": ["....", "....", "####", "...#", "..#.", ".#..", "####", "....", "...."],
     "+": [".....", ".....", "..#..", "..#..", "#####", "..#..", "..#..", ".....", "....."],
@@ -178,7 +183,7 @@ def rects(cellset, x0, y0, col=None, u=U):
 FONTS = ("@font-face{font-family:GM;src:url(%s) format('woff2');font-weight:100 900}"
          "@font-face{font-family:GS;src:url(%s) format('woff2');font-weight:100 900}"
          % (inline("fonts/GeistMono-var.woff2", "font/woff2"), inline("fonts/Geist-var.woff2", "font/woff2")))
-IMG = {n: inline(f"art/{n}.png", "image/png") for n in ("hamster", "talk", "lenses", "eyes", "happy", "blink", "glasses")}
+IMG = {n: inline(f"art/{n}.png", "image/png") for n in ("cat", "tail", "ear-l", "ear-r", "paw", "talk", "lenses", "eyes", "happy", "blink", "glasses")}
 
 CYCLE = 12.0      # one full story, in seconds; the SVG plays it on repeat
 
@@ -210,22 +215,22 @@ def draw(theme, st):
     sx, sy, sw, sh = 28, 54, 470, 250
     ground = sy + sh
     g = GEO
-    P = g["pix"]                                                    # one pixel of the hamster, in display px
+    P = g["pix"]                                                    # one pixel of the cat, in display px
     hx, hy = sx + 14, ground - g["stand_h"] + 1                     # standing: its drawing ends at the screen's edge
     mouth = (hx + g["mouth"][0], hy + g["mouth"][1])
     crown = hx + g["top"][0]                                        # the middle of the top of its head
     pivot = f"transform-origin:{crown:g}px {ground}px"
-    DOWN = g["stand_h"] - 4 * P                                     # napping: the top 4 pixels of its head show
+    DOWN = g["stand_h"] - 7 * P                                     # napping: its ears and the top of its head show
 
-    # the story: it naps, a commit drops in, it pops up and gulps the next one, then talks with its V-signs up, a
-    # word at a time with its mouth opening on every syllable; the glasses drop on for "gtm engineer", it hops,
-    # blinks while you read, then ducks back down for a nap
+    # the story: it naps, a commit drops in, it pops up and gulps the next one, then talks with its tail swishing and
+    # a paw waving, a word at a time with its mouth opening on every syllable; the glasses drop on for
+    # "software engineer building pensum", it hops, blinks while you read, then ducks back down for a nap
     T_WAKE, T_BUB, T_GLASS, T_HOP, T_OUT, T_SLEEP = 1.4, 2.35, 4.15, 6.6, 10.9, 11.3
     T_DOWN = T_SLEEP + .45
     FALLS = [(0.85, -36), (1.55, 44)]
-    LINES = [[("hi,", 2.55, 1), ("i'm", 2.9, 1), ("muskan", 3.25, 2)],          # (word, when it appears, syllables)
-             [("gtm", 4.7, 3), ("engineer", 5.05, 3)],
-             [("at", 5.45, 1), ("supermemory", 5.8, 5)]]
+    LINES = [[("hi,", 2.55, 1), ("i'm", 2.9, 1), ("raditya", 3.25, 3)],            # (word, when it appears, syllables)
+             [("software", 4.7, 2), ("engineer", 5.05, 3)],
+             [("building", 5.45, 2), ("pensum", 5.8, 2)]]
     asleep, awake = [(0, T_WAKE), (T_SLEEP, CYCLE)], [(T_WAKE, T_SLEEP)]
     chatter = [(1.8, 2.04)] + [(t + .04 + j * .12, t + .04 + j * .12 + .085)      # open to catch the commit, then talk
                                for line in LINES for _, t, n in line for j in range(n)]
@@ -266,7 +271,7 @@ def draw(theme, st):
         return f"transform:rotate({deg}deg)" + (f";{ease}" if ease else "")
 
     def img(key, style=""):
-        x, y, w_, h_ = g[key] if len(g[key]) == 4 else (0, 0, *g[key])       # the hamster's own box starts at 0, 0
+        x, y, w_, h_ = g[key] if len(g[key]) == 4 else (0, 0, *g[key])       # the cat's own box starts at 0, 0
         return (f'<image xlink:href="{IMG[key]}" x="{hx + x:g}" y="{hy + y:g}" width="{w_:g}" height="{h_:g}"'
                 + (f' style="{style}"' if style else "") + "/>")
 
@@ -281,7 +286,7 @@ def draw(theme, st):
     frame = (f'M{sx + notch} {sy}H{sx + sw - notch}V{sy + notch}H{sx + sw}V{sy + sh - notch}H{sx + sw - notch}V{sy + sh}'
              f'H{sx + notch}V{sy + sh - notch}H{sx}V{sy + notch}H{sx + notch}Z')
     b = [f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="{theme["card"]}" stroke="{theme["edge"]}"/>',
-         '<text class="lbl" x="28" y="38">TINY HAMSTER</text>',
+         '<text class="lbl" x="28" y="38">TINY CAT</text>',
          f'<defs><pattern id="sd" width="16" height="16" patternUnits="userSpaceOnUse" x="{sx + 7}" y="{sy + 7}">'
          f'<rect width="2" height="2" fill="{DOT}"/></pattern>'
          f'<clipPath id="scr"><path d="{frame}"/></clipPath></defs>',
@@ -317,7 +322,7 @@ def draw(theme, st):
                  f'{pixword("z", zx + k * 3, zy - k * 4, 2)}</g>' for k in range(3))
     b.append(f'<g style="opacity:0;{shown((0, T_WAKE - .3), (T_DOWN, CYCLE))}">{zs}</g>')
 
-    # the hamster: movement, sway and breathing each get a layer; the face changes and the glasses ride along
+    # the cat: movement, sway and breathing each get a layer; the face changes and the glasses ride along
     def bumps(*ts):
         """A one-pixel hop on each word as it says it."""
         return [s for t in ts for s in ((t, ty(0, BOUNCE)), (t + .1, ty(-P, BOUNCE)), (t + .22, ty(0)))]
@@ -337,14 +342,45 @@ def draw(theme, st):
     drop = track((0, "opacity:0;" + ty(-80)), (T_GLASS, "opacity:0;" + ty(-80)), (T_GLASS + .001, "opacity:1;" + ty(-80, POP)),
                  (T_GLASS + .45, "opacity:1;" + ty(0)), (T_DOWN, "opacity:1;" + ty(0)), (T_DOWN + .001, "opacity:0;" + ty(-80)),
                  (CYCLE, "opacity:0;" + ty(-80)))
+    # tail, ears and one front paw are their own sprites so each can move around its own pivot
+    tail_sway = track((0, rot(-3)), (1.0, rot(3, SWAY)), (2.0, rot(-3, SWAY)), (2.5, rot(3, SWAY)),
+                      (3.2, rot(-4, SWAY)), (3.9, rot(4, SWAY)), (4.8, rot(-3, SWAY)), (5.6, rot(3, SWAY)),
+                      (6.3, rot(-3, SWAY)), (T_HOP, rot(4, SWAY)), (T_HOP + .6, rot(-4, SWAY)),
+                      (7.8, rot(3, SWAY)), (8.6, rot(-3, SWAY)), (9.4, rot(3, SWAY)), (10.2, rot(-3, SWAY)),
+                      (T_OUT, rot(2, SWAY)), (T_SLEEP, rot(0)), (CYCLE, rot(-3)))
+    ear_l = track((0, rot(-4)), (T_WAKE - .12, rot(-4)), (T_WAKE - .02, rot(3, POP)), (T_WAKE + .1, rot(-2)),
+                  (T_WAKE + .22, rot(0)), (2.5, rot(0)), (2.58, rot(-4, POP)), (2.72, rot(2)), (2.86, rot(0)),
+                  (T_GLASS + .27, rot(0)), (T_GLASS + .35, rot(4)), (T_GLASS + .47, rot(-2)), (T_GLASS + .61, rot(0)),
+                  (T_HOP, rot(0)), (T_HOP + .12, rot(-5, POP)), (T_HOP + .3, rot(3)), (T_HOP + .46, rot(0)),
+                  (T_SLEEP, rot(0)), (T_DOWN, rot(-4)), (CYCLE, rot(-4)))
+    ear_r = track((0, rot(4)), (T_WAKE - .08, rot(4)), (T_WAKE + .04, rot(-3, POP)), (T_WAKE + .16, rot(2)),
+                  (T_WAKE + .28, rot(0)), (2.55, rot(0)), (2.63, rot(4, POP)), (2.77, rot(-2)), (2.9, rot(0)),
+                  (T_GLASS + .32, rot(0)), (T_GLASS + .4, rot(-4)), (T_GLASS + .52, rot(2)), (T_GLASS + .66, rot(0)),
+                  (T_HOP, rot(0)), (T_HOP + .17, rot(5, POP)), (T_HOP + .35, rot(-3)), (T_HOP + .5, rot(0)),
+                  (T_SLEEP, rot(0)), (T_DOWN, rot(4)), (CYCLE, rot(4)))
+    def paw_pose(deg, dy=0, ease=""):
+        return f"transform:translateY({dy}px) rotate({deg}deg)" + (f";{ease}" if ease else "")
+    paw = track((0, paw_pose(0)), (1.55, paw_pose(0)), (1.63, paw_pose(-10, -10, POP)), (1.8, paw_pose(8, -8, SWAY)),
+                (1.95, paw_pose(-6, -6, SWAY)), (2.1, paw_pose(0)), (2.35, paw_pose(0)),
+                (2.44, paw_pose(-14, -14, POP)), (2.58, paw_pose(6, -16, SWAY)), (2.72, paw_pose(-12, -15, SWAY)),
+                (2.86, paw_pose(5, -14, SWAY)), (3.0, paw_pose(0)), (CYCLE, paw_pose(0)))
+    tail_origin = f'{hx + g["tail_root"][0]:g}px {hy + g["tail_root"][1]:g}px'
+    ear_l_origin = f'{hx + g["ear-l-base"][0]:g}px {hy + g["ear-l-base"][1]:g}px'
+    ear_r_origin = f'{hx + g["ear-r-base"][0]:g}px {hy + g["ear-r-base"][1]:g}px'
+    paw_origin = f'{hx + g["paw-base"][0]:g}px {hy + g["paw-base"][1]:g}px'
+
     b.append(f'<g style="{moves}"><g style="{pivot};{sway}"><g class="br">'
-             + img("hamster")
+             + f'<g style="transform-origin:{tail_origin};{tail_sway}">{img("tail")}</g>'
+             + f'<g style="transform-origin:{ear_l_origin};{ear_l}">{img("ear-l")}</g>'
+             + f'<g style="transform-origin:{ear_r_origin};{ear_r}">{img("ear-r")}</g>'
+             + img("cat")
              + img("talk", "opacity:0;" + shown(*chatter))
              + f'<g style="{drop}">{img("lenses")}</g>'                  # the lenses sit behind its eyes
              + img("eyes", shown(*between(blinks + happy)))
              + img("happy", "opacity:0;" + shown(*happy))
              + img("blink", "opacity:0;" + shown(*blinks))
              + f'<g style="{drop}">{img("glasses")}</g>'
+             + f'<g style="transform-origin:{paw_origin};{paw}">{img("paw")}</g>'
              + "</g></g></g>")
 
     # the first commit lands beside it while it naps and wakes it up, the second lands in its open mouth
@@ -358,7 +394,7 @@ def draw(theme, st):
 
     # the pixel speech bubble, one word at a time, with a hard pixel shadow
     widths = [sum(wordw(w) for w, _, _ in line) + SPACE * (len(line) - 1) for line in LINES]
-    padx, padt, padb = 4, 4, 2
+    padx, padt, padb = 3, 4, 2
     fw, fh = max(widths) + 2 * padx, padt + PITCH * (len(LINES) - 1) + 9 + padb
     fill, edge, L, tip_row = bubble(fw, fh)
     bw = (L + fw + 1) * U
@@ -372,7 +408,7 @@ def draw(theme, st):
                         (t, f"opacity:0;transform:translateY(6px);{SPRING}"),
                         (t + .24, "opacity:1;transform:translateY(0)"),
                         (CYCLE, "opacity:1;transform:translateY(0)"))
-            words.append(f'<g fill="{FIELD if w == "muskan" else INK}" style="{pop}">'
+            words.append(f'<g fill="{FIELD if w == "raditya" else INK}" style="{pop}">'
                          f'{pixword(w, wx + col * U, wy + k * PITCH * U)}</g>')
             col += wordw(w) + SPACE
     bub = track((0, "opacity:0;transform:scale(.25)"),
@@ -408,9 +444,9 @@ def draw(theme, st):
     b.append(f'<text class="cap" x="{rx}" y="{sy + sh - 34}">it hoards my commits</text>')
     b.append(f'<text class="cap" x="{rx}" y="{sy + sh - 12}">no commits, it naps</text>')
 
-    title = (f"a tiny pixel hamster pops up when a commit drops in, makes V-signs and says hi, i'm muskan, then puts "
-             f"on its glasses for gtm engineer at supermemory. it ate {plural(st['week'], 'contribution')} this week "
-             f"and is on a {st['streak']} day streak")
+    title = (f"a tiny pixel orange tabby cat swishes its tail and twitches its ears, wakes when a commit drops in, "
+             f"eats it, and says hi, i'm raditya, then puts on its glasses for software engineer building pensum. "
+             f"it ate {plural(st['week'], 'contribution')} this week and is on a {st['streak']} day streak")
     keyframes = "".join(f"@keyframes {name}{{{body}}}" for body, name in kf.items())
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" '
             f'viewBox="0 0 {W} {H}" role="img" aria-label="{title}"><title>{title}</title>'
