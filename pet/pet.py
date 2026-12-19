@@ -183,7 +183,7 @@ def rects(cellset, x0, y0, col=None, u=U):
 FONTS = ("@font-face{font-family:GM;src:url(%s) format('woff2');font-weight:100 900}"
          "@font-face{font-family:GS;src:url(%s) format('woff2');font-weight:100 900}"
          % (inline("fonts/GeistMono-var.woff2", "font/woff2"), inline("fonts/Geist-var.woff2", "font/woff2")))
-IMG = {n: inline(f"art/{n}.png", "image/png") for n in ("cat", "tail", "ear-l", "ear-r", "paw", "talk", "lenses", "eyes", "happy", "blink", "glasses")}
+IMG = {n: inline(f"art/{n}.png", "image/png") for n in ("cat", "tail", "ear-l", "ear-r", "paw", "talk", "eyes", "happy", "blink", "glasses")}
 
 CYCLE = 12.0      # one full story, in seconds; the SVG plays it on repeat
 
@@ -389,7 +389,6 @@ def draw(theme, st):
              + img("eyes", shown(*between(blinks + happy)))
              + img("happy", "opacity:0;" + shown(*happy))
              + img("blink", "opacity:0;" + shown(*blinks))
-             + f'<g style="{drop}">{img("lenses")}</g>'                  # tinted lenses with glare sit over the eyes
              + f'<g style="{drop}">{img("glasses")}</g>'
              + f'<g style="transform-origin:{paw_origin};{paw}">{img("paw")}</g>'
              + "</g></g></g>")

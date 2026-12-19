@@ -18,11 +18,8 @@ PALETTE = {
     "P": (246, 169, 160, 255),    # pink nose, inner ear and tongue
     "G": (159, 211, 86, 255),     # green iris
     "E": (84, 134, 48, 255),      # dark green pupil
-    "W": (246, 251, 255, 255),    # eye highlight and lens white
-    "L": (176, 218, 252, 255),    # light blue lens tint
+    "W": (246, 251, 255, 255),    # eye highlight
     "H": (168, 65, 75, 255),      # open mouth interior
-    "T": (176, 218, 252, 80),     # translucent lens tint
-    "R": (246, 251, 255, 125),    # translucent lens glare
 }
 
 GEOMETRY = {
@@ -37,8 +34,7 @@ GEOMETRY = {
     "ear-r-base": [174, 54],
     "paw": [126, 138, 54, 54],
     "paw-base": [153, 150],
-    "glasses": [69, 36, 102, 42],
-    "lenses": [75, 42, 90, 30],
+    "glasses": [51, 36, 138, 42],
     "eyes": [75, 42, 90, 30],
     "talk": [96, 90, 48, 24],
     "happy": [75, 54, 90, 12],
@@ -182,20 +178,20 @@ def draw_overlays():
     eyes = overlay_grid([a + gap + b for a, b in zip(eye, eye)], 15, 5)
     happy = overlay_grid([" #### " + gap + " #### ", "#    #" + gap + "#    #"], 15, 2)
     blink = overlay_grid(["#    #" + gap + "#    #", " #### " + gap + " #### "], 15, 2)
-    left = [
-        " ###### ",
-        "#      #",
-        "#      #",
-        "#      #",
-        "#      #",
-        "#      #",
-        " ###### ",
+    # black wayfarer frame with a browline, keyhole bridge and temple arms over the ears
+    frame = [
+        " ############### ",
+        "#      ###      #",
+        "#      # #      #",
+        "#      # #      #",
+        "#      # #      #",
+        "#      # #      #",
+        " ############### ",
     ]
-    glasses = overlay_grid([a + " " + b for a, b in zip(left, left)], 17, 7)
-    glasses = list(glasses)
-    glasses[2] = glasses[2][:8] + "#" + glasses[2][9:]             # nose bridge
-    lens = ["RRTTTT", "RTTTTT", "TTTTTT", "TTTTTT", "TTTTTR"]
-    lenses = overlay_grid([row + "   " + row for row in lens], 15, 5)
+    glasses = overlay_grid([
+        ("###" if r == 1 else "   ") + row + ("###" if r == 1 else "   ")
+        for r, row in enumerate(frame)
+    ], 23, 7)
     # cream backdrop hides the closed mouth underneath while the cat talks
     talk = overlay_grid([
         "C######C",
@@ -203,8 +199,7 @@ def draw_overlays():
         "C#HPPH#C",
         "C######C",
     ], 8, 4)
-    return {"eyes": eyes, "happy": happy, "blink": blink, "glasses": glasses,
-            "lenses": lenses, "talk": talk}
+    return {"eyes": eyes, "happy": happy, "blink": blink, "glasses": glasses, "talk": talk}
 
 
 def draw_grid_png(name, rows, legend):
@@ -229,8 +224,7 @@ def main():
     overlay_legend = {
         "K": PALETTE["K"], ".": PALETTE["K"], "#": PALETTE["K"],
         "W": PALETTE["W"], "G": PALETTE["G"], "E": PALETTE["E"],
-        "L": PALETTE["L"], "H": PALETTE["H"], "P": PALETTE["P"], "C": PALETTE["C"],
-        "T": PALETTE["T"], "R": PALETTE["R"],
+        "H": PALETTE["H"], "P": PALETTE["P"], "C": PALETTE["C"],
     }
     draw_grid_png("cat", cat, cat_legend)
     draw_grid_png("tail", tail, cat_legend)
