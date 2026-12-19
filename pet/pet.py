@@ -216,7 +216,7 @@ def draw(theme, st):
     ground = sy + sh
     g = GEO
     P = g["pix"]                                                    # one pixel of the cat, in display px
-    hx, hy = sx + 14, ground - g["stand_h"] + 1                     # standing: its drawing ends at the screen's edge
+    hx, hy = sx + 8, ground - g["stand_h"] + 1                     # standing: its drawing ends at the screen's edge
     mouth = (hx + g["mouth"][0], hy + g["mouth"][1])
     crown = hx + g["top"][0]                                        # the middle of the top of its head
     pivot = f"transform-origin:{crown:g}px {ground}px"
@@ -335,35 +335,46 @@ def draw(theme, st):
                   (T_HOP, ty(0, BOUNCE)), (T_HOP + .24, ty(-5 * P, BOUNCE)), (T_HOP + .6, ty(0, BOUNCE)),
                   (T_HOP + .74, ty(-2 * P, BOUNCE)), (T_HOP + .95, ty(0)),
                   (T_SLEEP, ty(0, DUCK)), (T_DOWN, ty(DOWN)), (CYCLE, ty(DOWN)))
-    sway = track((0, rot(0)), (2.45, rot(0, SWAY)), (2.74, rot(-3, SWAY)), (3.03, rot(3, SWAY)), (3.32, rot(-3, SWAY)),
-                 (3.61, rot(3, SWAY)), (3.9, rot(0)),
-                 (7.8, rot(0, SWAY)), (8.5, rot(-2, SWAY)), (9.2, rot(2, SWAY)), (9.9, rot(-2, SWAY)), (10.6, rot(0)),
+    sway = track((0, rot(0)), (2.45, rot(0, SWAY)), (2.74, rot(-3.5, SWAY)), (3.03, rot(3.5, SWAY)), (3.32, rot(-3.5, SWAY)),
+                 (3.61, rot(3.5, SWAY)), (3.9, rot(0)),
+                 (7.8, rot(0, SWAY)), (8.5, rot(-3, SWAY)), (9.2, rot(3, SWAY)), (9.9, rot(-3, SWAY)), (10.6, rot(0)),
                  (CYCLE, rot(0)))
     drop = track((0, "opacity:0;" + ty(-80)), (T_GLASS, "opacity:0;" + ty(-80)), (T_GLASS + .001, "opacity:1;" + ty(-80, POP)),
                  (T_GLASS + .45, "opacity:1;" + ty(0)), (T_DOWN, "opacity:1;" + ty(0)), (T_DOWN + .001, "opacity:0;" + ty(-80)),
                  (CYCLE, "opacity:0;" + ty(-80)))
     # tail, ears and one front paw are their own sprites so each can move around its own pivot
-    tail_sway = track((0, rot(-3)), (1.0, rot(3, SWAY)), (2.0, rot(-3, SWAY)), (2.5, rot(3, SWAY)),
-                      (3.2, rot(-4, SWAY)), (3.9, rot(4, SWAY)), (4.8, rot(-3, SWAY)), (5.6, rot(3, SWAY)),
-                      (6.3, rot(-3, SWAY)), (T_HOP, rot(4, SWAY)), (T_HOP + .6, rot(-4, SWAY)),
-                      (7.8, rot(3, SWAY)), (8.6, rot(-3, SWAY)), (9.4, rot(3, SWAY)), (10.2, rot(-3, SWAY)),
-                      (T_OUT, rot(2, SWAY)), (T_SLEEP, rot(0)), (CYCLE, rot(-3)))
-    ear_l = track((0, rot(-4)), (T_WAKE - .12, rot(-4)), (T_WAKE - .02, rot(3, POP)), (T_WAKE + .1, rot(-2)),
-                  (T_WAKE + .22, rot(0)), (2.5, rot(0)), (2.58, rot(-4, POP)), (2.72, rot(2)), (2.86, rot(0)),
-                  (T_GLASS + .27, rot(0)), (T_GLASS + .35, rot(4)), (T_GLASS + .47, rot(-2)), (T_GLASS + .61, rot(0)),
-                  (T_HOP, rot(0)), (T_HOP + .12, rot(-5, POP)), (T_HOP + .3, rot(3)), (T_HOP + .46, rot(0)),
-                  (T_SLEEP, rot(0)), (T_DOWN, rot(-4)), (CYCLE, rot(-4)))
-    ear_r = track((0, rot(4)), (T_WAKE - .08, rot(4)), (T_WAKE + .04, rot(-3, POP)), (T_WAKE + .16, rot(2)),
-                  (T_WAKE + .28, rot(0)), (2.55, rot(0)), (2.63, rot(4, POP)), (2.77, rot(-2)), (2.9, rot(0)),
-                  (T_GLASS + .32, rot(0)), (T_GLASS + .4, rot(-4)), (T_GLASS + .52, rot(2)), (T_GLASS + .66, rot(0)),
-                  (T_HOP, rot(0)), (T_HOP + .17, rot(5, POP)), (T_HOP + .35, rot(-3)), (T_HOP + .5, rot(0)),
-                  (T_SLEEP, rot(0)), (T_DOWN, rot(4)), (CYCLE, rot(4)))
+    tail_sway = track((0, rot(-4)), (0.8, rot(6, SWAY)), (1.45, rot(-2, SWAY)), (2.05, rot(7, SWAY)),
+                      (2.6, rot(-2, SWAY)), (3.15, rot(6, SWAY)), (3.7, rot(-3, SWAY)),
+                      (4.25, rot(6, SWAY)), (4.8, rot(-2, SWAY)), (5.35, rot(7, SWAY)), (5.9, rot(-1, SWAY)),
+                      (T_HOP, rot(7, SWAY)), (T_HOP + .45, rot(-2, SWAY)), (7.55, rot(6, SWAY)),
+                      (8.1, rot(-3, SWAY)), (8.65, rot(6, SWAY)), (9.2, rot(-2, SWAY)),
+                      (9.75, rot(6, SWAY)), (10.3, rot(-3, SWAY)), (T_OUT, rot(5, SWAY)),
+                      (T_SLEEP, rot(-4)), (CYCLE, rot(-4)))
+    ear_l = track((0, rot(-8)), (T_WAKE - .12, rot(-8)), (T_WAKE - .02, rot(8, POP)), (T_WAKE + .12, rot(-4)),
+                  (T_WAKE + .26, rot(0)), (2.5, rot(0)), (2.58, rot(-10, POP)), (2.7, rot(6)), (2.82, rot(-3)),
+                  (2.94, rot(0)), (T_GLASS + .27, rot(0)), (T_GLASS + .35, rot(9, POP)), (T_GLASS + .47, rot(-4)),
+                  (T_GLASS + .6, rot(3)), (T_GLASS + .72, rot(0)), (T_HOP, rot(0)),
+                  (T_HOP + .12, rot(-11, POP)), (T_HOP + .28, rot(6)), (T_HOP + .44, rot(-3)),
+                  (T_HOP + .6, rot(0)), (8.05, rot(0)), (8.13, rot(-8, POP)), (8.27, rot(4)), (8.4, rot(0)),
+                  (T_SLEEP, rot(0)), (T_DOWN, rot(-8)), (CYCLE, rot(-8)))
+    ear_r = track((0, rot(8)), (T_WAKE - .08, rot(8)), (T_WAKE + .04, rot(-8, POP)), (T_WAKE + .16, rot(4)),
+                  (T_WAKE + .28, rot(0)), (2.55, rot(0)), (2.63, rot(10, POP)), (2.75, rot(-6)),
+                  (2.87, rot(3)), (2.99, rot(0)), (T_GLASS + .32, rot(0)), (T_GLASS + .4, rot(-9, POP)),
+                  (T_GLASS + .52, rot(4)), (T_GLASS + .65, rot(-3)), (T_GLASS + .77, rot(0)), (T_HOP, rot(0)),
+                  (T_HOP + .17, rot(11, POP)), (T_HOP + .33, rot(-6)), (T_HOP + .49, rot(3)),
+                  (T_HOP + .65, rot(0)), (8.12, rot(0)), (8.2, rot(8, POP)), (8.34, rot(-4)), (8.46, rot(0)),
+                  (T_SLEEP, rot(0)), (T_DOWN, rot(8)), (CYCLE, rot(8)))
     def paw_pose(deg, dy=0, ease=""):
         return f"transform:translateY({dy}px) rotate({deg}deg)" + (f";{ease}" if ease else "")
-    paw = track((0, paw_pose(0)), (1.55, paw_pose(0)), (1.63, paw_pose(-10, -10, POP)), (1.8, paw_pose(8, -8, SWAY)),
-                (1.95, paw_pose(-6, -6, SWAY)), (2.1, paw_pose(0)), (2.35, paw_pose(0)),
-                (2.44, paw_pose(-14, -14, POP)), (2.58, paw_pose(6, -16, SWAY)), (2.72, paw_pose(-12, -15, SWAY)),
-                (2.86, paw_pose(5, -14, SWAY)), (3.0, paw_pose(0)), (CYCLE, paw_pose(0)))
+    paw = track((0, paw_pose(0)), (1.55, paw_pose(0)), (1.63, paw_pose(-16, -14, POP)),
+                (1.8, paw_pose(12, -12, SWAY)), (1.95, paw_pose(-10, -9, SWAY)), (2.1, paw_pose(0)),
+                (2.35, paw_pose(0)), (2.43, paw_pose(-22, -20, POP)), (2.56, paw_pose(12, -24, SWAY)),
+                (2.69, paw_pose(-20, -23, SWAY)), (2.82, paw_pose(12, -22, SWAY)),
+                (2.95, paw_pose(-10, -18, SWAY)), (3.06, paw_pose(0)),
+                (T_HOP, paw_pose(0)), (T_HOP + .28, paw_pose(-20, -18, POP)),
+                (T_HOP + .42, paw_pose(14, -20, SWAY)), (T_HOP + .56, paw_pose(-16, -18, SWAY)),
+                (T_HOP + .72, paw_pose(10, -14, SWAY)), (T_HOP + .88, paw_pose(0)),
+                (CYCLE, paw_pose(0)))
     tail_origin = f'{hx + g["tail_root"][0]:g}px {hy + g["tail_root"][1]:g}px'
     ear_l_origin = f'{hx + g["ear-l-base"][0]:g}px {hy + g["ear-l-base"][1]:g}px'
     ear_r_origin = f'{hx + g["ear-r-base"][0]:g}px {hy + g["ear-r-base"][1]:g}px'

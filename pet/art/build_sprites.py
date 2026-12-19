@@ -27,22 +27,22 @@ GEOMETRY = {
     "pix": 6,
     "stand_h": 192,
     "cat": [234, 240],
-    "tail": [0, 108, 72, 90],
-    "tail_root": [60, 66],
-    "ear-l": [60, 0, 36, 36],
-    "ear-l-base": [78, 30],
-    "ear-r": [144, 0, 36, 36],
-    "ear-r-base": [162, 30],
-    "paw": [120, 156, 42, 36],
-    "paw-base": [141, 156],
-    "glasses": [48, 18, 138, 48],
-    "lenses": [72, 24, 90, 36],
-    "eyes": [78, 30, 78, 24],
-    "talk": [90, 102, 48, 24],
-    "happy": [78, 36, 78, 12],
-    "blink": [78, 36, 78, 12],
-    "mouth": [114, 111],
-    "top": [111, 0],
+    "tail": [0, 48, 60, 138],
+    "tail_root": [51, 171],
+    "ear-l": [42, 0, 48, 60],
+    "ear-l-base": [66, 54],
+    "ear-r": [150, 0, 48, 60],
+    "ear-r-base": [174, 54],
+    "paw": [126, 138, 54, 54],
+    "paw-base": [153, 150],
+    "glasses": [72, 36, 96, 42],
+    "lenses": [78, 42, 84, 30],
+    "eyes": [78, 42, 84, 30],
+    "talk": [96, 90, 48, 24],
+    "happy": [78, 54, 84, 12],
+    "blink": [78, 54, 84, 12],
+    "mouth": [120, 99],
+    "top": [120, 0],
 }
 
 
@@ -71,71 +71,72 @@ class Grid:
 
 def draw_cat():
     g = Grid(39, 40)
-    spans = [(3, 15, 24), (4, 13, 26), (5, 12, 27), (6, 11, 28), (7, 10, 29), (8, 9, 30)]
-    spans += [(r, 8, 31) for r in range(9, 21)]
-    spans += [(21, 9, 30)]
-    spans += [(r, 10, 29) for r in range(22, 31)]
-    spans += [(31, 11, 28)]
+    spans = [(3, 15, 24), (4, 13, 26), (5, 12, 27), (6, 11, 28), (7, 10, 29),
+             (8, 9, 30), (9, 8, 31), (10, 7, 32)]
+    spans += [(r, 7, 32) for r in range(11, 17)]
+    spans += [(17, 8, 31), (18, 9, 30), (19, 11, 28), (20, 12, 27), (21, 12, 27),
+              (22, 11, 28), (23, 10, 29)]
+    spans += [(r, 9, 30) for r in range(24, 30)]
+    spans += [(30, 10, 29), (31, 11, 28)]
     for r, a, b in spans:
         g.paint(r, a, b, "O")
 
-    # cream face mask and chest bib
-    for r, a, b in [(8, 14, 25), (9, 13, 26), (10, 13, 26), (11, 12, 27)]:
+    # cream muzzle, chin and chest bib
+    for r, a, b in [(12, 16, 23), (13, 14, 25), (14, 13, 26), (15, 13, 26),
+                    (16, 13, 26), (17, 14, 25), (18, 15, 24), (19, 16, 23),
+                    (20, 15, 24), (21, 14, 25)]:
         g.paint(r, a, b, "C")
-    for r in range(12, 20):
-        g.paint(r, 12, 27, "C")
-    g.paint(20, 13, 26, "C")
-    g.paint(21, 14, 25, "C")
-    g.paint(22, 15, 24, "C")
-    for r in range(23, 31):
+    for r in range(22, 27):
         g.paint(r, 14, 25, "C")
+    for r in range(27, 31):
+        g.paint(r, 13, 26, "C")
 
     # forehead M, cheek and flank stripes
-    for r, a, b in [(4, 16, 17), (4, 22, 23), (5, 15, 16), (5, 19, 20), (5, 23, 24),
+    for r, a, b in [(4, 17, 18), (4, 21, 22),
+                    (5, 15, 16), (5, 19, 20), (5, 23, 24),
                     (6, 14, 15), (6, 24, 25)]:
         g.paint(r, a, b, "D")
-    for r, a, b in [(11, 10, 11), (11, 28, 29), (12, 9, 10), (12, 29, 30),
-                    (13, 9, 10), (13, 29, 30), (14, 10, 11), (14, 28, 29)]:
+    for r, a, b in [(12, 10, 11), (12, 28, 29), (14, 9, 10), (14, 29, 30),
+                    (16, 10, 11), (16, 28, 29)]:
         g.paint(r, a, b, "D")
     for r, a, b in [(23, 11, 12), (23, 27, 28), (25, 12, 13), (25, 26, 27),
-                    (27, 11, 12), (27, 27, 28), (29, 12, 13), (29, 26, 27)]:
+                    (27, 10, 11), (27, 28, 29), (29, 11, 12), (29, 27, 28)]:
         g.paint(r, a, b, "D")
 
-    # pink nose, philtrum and closed smile
-    g.paint(14, 18, 21, "P")
-    g.paint(15, 19, 20, "P")
-    g.paint(16, 19, 20, "K")
-    g.paint(17, 18, 21, "K")
-    g.paint(18, 17, 17, "K")
-    g.paint(18, 22, 22, "K")
+    # pink nose, philtrum and a tiny closed smile
+    g.paint(13, 18, 21, "P")
+    g.paint(14, 19, 20, "P")
+    g.paint(15, 19, 20, "K")
+    g.put(16, 18, "K")
+    g.put(16, 21, "K")
+    g.paint(17, 19, 20, "K")
 
-    # stationary left front leg and paw
-    for r in range(26, 29):
-        g.put(r, 14, "K")
+    # stationary left front paw; the right one is a separate moving sprite
+    for r in range(27, 30):
+        g.put(r, 12, "K")
         g.put(r, 18, "K")
-    for r in (29, 30):
-        g.put(r, 13, "K")
-        g.put(r, 19, "K")
-    g.put(30, 15, "K")
-    g.put(30, 17, "K")
+    for c, ch in enumerate("KCKCKCK", start=12):
+        g.put(30, c, ch)
 
     g.outline("K")
     return ["".join(row) for row in g.cells]
 
 
 def draw_tail():
-    g = Grid(12, 15)
-    spans = [(0, 4, 6), (1, 3, 7), (2, 2, 7), (3, 1, 6), (4, 1, 6), (5, 1, 5),
-             (6, 0, 4), (7, 0, 4), (8, 0, 4), (9, 0, 5), (10, 1, 7),
-             (11, 3, 9), (12, 5, 10), (13, 6, 10), (14, 7, 10)]
+    g = Grid(10, 23)
+    spans = [(0, 4, 6), (1, 3, 7), (2, 2, 7), (3, 2, 6), (4, 1, 5), (5, 1, 5),
+             (6, 1, 5), (7, 1, 5), (8, 1, 5), (9, 1, 5), (10, 1, 5), (11, 1, 5),
+             (12, 1, 6), (13, 1, 6), (14, 2, 7), (15, 2, 7), (16, 2, 8),
+             (17, 3, 8), (18, 3, 9), (19, 4, 9), (20, 5, 9), (21, 6, 9),
+             (22, 7, 9)]
     for r, a, b in spans:
         g.paint(r, a, b, "O")
-    for r in (0, 1):
-        for c in range(12):
+    for r in (0, 1, 2):
+        for c in range(10):
             if g.cells[r][c] == "O":
                 g.cells[r][c] = "C"
-    for r in (5, 6, 10, 11):
-        for c in range(12):
+    for r in (4, 5, 8, 9, 12, 13, 16, 17):
+        for c in range(10):
             if g.cells[r][c] == "O":
                 g.cells[r][c] = "D"
     g.outline("K")
@@ -143,31 +144,26 @@ def draw_tail():
 
 
 def draw_ear():
-    g = Grid(6, 6)
-    spans = [(0, 2, 3), (1, 1, 4), (2, 1, 5), (3, 0, 5), (4, 0, 5), (5, 0, 5)]
+    g = Grid(8, 10)
+    spans = [(0, 3, 4), (1, 2, 5), (2, 1, 6), (3, 1, 7), (4, 0, 7), (5, 0, 7),
+             (6, 0, 7), (7, 0, 7), (8, 0, 7), (9, 2, 7)]
     for r, a, b in spans:
         g.paint(r, a, b, "O")
-    for r in (2, 3, 4):
-        g.paint(r, 2, 3, "P")
+    for r, c in [(2, 4), (3, 3), (3, 4), (4, 3), (4, 4), (4, 5),
+                 (5, 2), (5, 3), (5, 4), (6, 2), (6, 3)]:
+        g.put(r, c, "P")
     g.outline("K")
     return ["".join(row) for row in g.cells]
 
 
 def draw_paw():
-    g = Grid(7, 6)
-    for r in range(4):
-        g.paint(r, 1, 5, "C")
-    g.paint(4, 0, 6, "C")
-    g.paint(5, 0, 6, "C")
-    # navy sides and toe splits; the bottom edge is hidden by the ground clip
-    for r in range(4):
-        g.put(r, 1, "K")
-        g.put(r, 5, "K")
-    g.put(4, 0, "K")
-    g.put(4, 2, "K")
-    g.put(4, 4, "K")
-    g.put(4, 6, "K")
-    g.paint(5, 0, 6, "K")
+    g = Grid(9, 9)
+    for r, a, b in [(0, 3, 5), (1, 2, 6), (2, 2, 6), (3, 2, 6), (4, 1, 7),
+                    (5, 1, 7), (6, 1, 7), (7, 1, 7), (8, 2, 6)]:
+        g.paint(r, a, b, "O" if r <= 4 else "C")
+    g.paint(3, 2, 6, "D")
+    g.outline("K")
+    g.put(7, 4, "K")                                                # split the cream paw into two toes
     return ["".join(row) for row in g.cells]
 
 
@@ -179,35 +175,28 @@ def overlay_grid(rows, width, height):
 
 
 def draw_overlays():
-    k_open = [" ## ", "#WG#", "#GE#", " ## "]
-    gap = "     "
-    eyes = overlay_grid([a + gap + b for a, b in zip(k_open, k_open)], 13, 4)
-    happy = overlay_grid([" .. " + gap + " .. ", ".  ." + gap + ".  ."], 13, 2)
-    blink = overlay_grid([".  ." + gap + ".  .", " .. " + gap + " .. "], 13, 2)
+    gap = "  "
+    eye = [" #### ", "#WWGG#", "#WEEG#", "#GEEG#", " #### "]
+    eyes = overlay_grid([a + gap + b for a, b in zip(eye, eye)], 14, 5)
+    happy = overlay_grid([" #### " + gap + " #### ", "#    #" + gap + "#    #"], 14, 2)
+    blink = overlay_grid(["#    #" + gap + "#    #", " #### " + gap + " #### "], 14, 2)
     glasses = overlay_grid([
-        " .......... .......... ",
-        ".  .      ...      .  .",
-        "   .      . .      .   ",
-        "   .      . .      .   ",
-        "   .      . .      .   ",
-        "   .      . .      .   ",
-        "   .      . .      .   ",
-        "   ........ ........   ",
-    ], 23, 8)
-    lenses = overlay_grid([
-        "WWWWWL   WWWWWL",
-        "WWWWWW   WWWWWW",
-        "WWWWWW   WWWWWW",
-        "WWWWWW   WWWWWW",
-        "WWWWWW   WWWWWW",
-        "WWWWWW   WWWWWW",
-    ], 15, 6)
+        " ###### " + " ###### ",
+        "#      #" + "#      #",
+        "#      #" + "#      #",
+        "#      #" + "#      #",
+        "#      #" + "#      #",
+        "#      #" + "#      #",
+        " ###### " + " ###### ",
+    ], 16, 7)
+    lens = ["WWWWWL", "WWWWWW", "WWWWWW", "WWWWWW", "LWWWWL"]
+    lenses = overlay_grid([row + gap + row for row in lens], 14, 5)
     # cream backdrop hides the closed mouth underneath while the cat talks
     talk = overlay_grid([
-        "CC######",
-        "CC#HHHH#",
-        "CC#HPPH#",
-        "CC######",
+        "C######C",
+        "C#HHHH#C",
+        "C#HPPH#C",
+        "C######C",
     ], 8, 4)
     return {"eyes": eyes, "happy": happy, "blink": blink, "glasses": glasses,
             "lenses": lenses, "talk": talk}
