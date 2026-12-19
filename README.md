@@ -1,10 +1,10 @@
-<a href="https://github.com/supermemoryai">
+<a href="https://github.com/radityama">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/heymuskann/heymuskann/main/pet/pet-dark.svg">
-    <img alt="a tiny pixel hamster that eats my commits. it pops up, says hi, i'm muskan, then puts on its glasses for gtm engineer at supermemory" src="https://raw.githubusercontent.com/heymuskann/heymuskann/main/pet/pet-light.svg" width="830">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/radityama/radityama/main/pet/pet-dark.svg">
+    <img alt="a tiny pixel orange tabby cat that swishes its tail and eats my commits. it wakes up, says hi, i'm raditya, then puts on its glasses for software engineer building pensum" src="https://raw.githubusercontent.com/radityama/radityama/main/pet/pet-light.svg" width="830">
   </picture>
 </a>
 
-**shipped lately:** [my merged PRs](https://github.com/supermemoryai/supermemory/pulls?q=is%3Apr+is%3Amerged+author%3Aheymuskann) in supermemory, mostly docs and the mcp server
+**shipped lately:** [my merged PRs](https://github.com/centrys-labs/stagezero/pulls?q=is%3Apr+is%3Amerged+author%3Aradityama) in centrys-labs/stagezero, mostly release, CI, and docs
 
-**say hi** on [x](https://x.com/Muskanjain0401) or [linkedin](https://www.linkedin.com/in/muskan-jain-4b4b18226/)
+**say hi** on [github](https://github.com/radityama)
