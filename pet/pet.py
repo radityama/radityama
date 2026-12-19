@@ -386,10 +386,10 @@ def draw(theme, st):
              + f'<g style="transform-origin:{ear_r_origin};{ear_r}">{img("ear-r")}</g>'
              + img("cat")
              + img("talk", "opacity:0;" + shown(*chatter))
-             + f'<g style="{drop}">{img("lenses")}</g>'                  # the lenses sit behind its eyes
              + img("eyes", shown(*between(blinks + happy)))
              + img("happy", "opacity:0;" + shown(*happy))
              + img("blink", "opacity:0;" + shown(*blinks))
+             + f'<g style="{drop}">{img("lenses")}</g>'                  # tinted lenses with glare sit over the eyes
              + f'<g style="{drop}">{img("glasses")}</g>'
              + f'<g style="transform-origin:{paw_origin};{paw}">{img("paw")}</g>'
              + "</g></g></g>")

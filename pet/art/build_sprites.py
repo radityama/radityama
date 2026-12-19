@@ -21,6 +21,8 @@ PALETTE = {
     "W": (246, 251, 255, 255),    # eye highlight and lens white
     "L": (176, 218, 252, 255),    # light blue lens tint
     "H": (168, 65, 75, 255),      # open mouth interior
+    "T": (176, 218, 252, 80),     # translucent lens tint
+    "R": (246, 251, 255, 125),    # translucent lens glare
 }
 
 GEOMETRY = {
@@ -35,12 +37,12 @@ GEOMETRY = {
     "ear-r-base": [174, 54],
     "paw": [126, 138, 54, 54],
     "paw-base": [153, 150],
-    "glasses": [72, 36, 96, 42],
-    "lenses": [78, 42, 84, 30],
-    "eyes": [78, 42, 84, 30],
+    "glasses": [69, 36, 102, 42],
+    "lenses": [75, 42, 90, 30],
+    "eyes": [75, 42, 90, 30],
     "talk": [96, 90, 48, 24],
-    "happy": [78, 54, 84, 12],
-    "blink": [78, 54, 84, 12],
+    "happy": [75, 54, 90, 12],
+    "blink": [75, 54, 90, 12],
     "mouth": [120, 99],
     "top": [120, 0],
 }
@@ -175,22 +177,25 @@ def overlay_grid(rows, width, height):
 
 
 def draw_overlays():
-    gap = "  "
+    gap = "   "
     eye = [" #### ", "#WWGG#", "#WEEG#", "#GEEG#", " #### "]
-    eyes = overlay_grid([a + gap + b for a, b in zip(eye, eye)], 14, 5)
-    happy = overlay_grid([" #### " + gap + " #### ", "#    #" + gap + "#    #"], 14, 2)
-    blink = overlay_grid(["#    #" + gap + "#    #", " #### " + gap + " #### "], 14, 2)
-    glasses = overlay_grid([
-        " ###### " + " ###### ",
-        "#      #" + "#      #",
-        "#      #" + "#      #",
-        "#      #" + "#      #",
-        "#      #" + "#      #",
-        "#      #" + "#      #",
-        " ###### " + " ###### ",
-    ], 16, 7)
-    lens = ["WWWWWL", "WWWWWW", "WWWWWW", "WWWWWW", "LWWWWL"]
-    lenses = overlay_grid([row + gap + row for row in lens], 14, 5)
+    eyes = overlay_grid([a + gap + b for a, b in zip(eye, eye)], 15, 5)
+    happy = overlay_grid([" #### " + gap + " #### ", "#    #" + gap + "#    #"], 15, 2)
+    blink = overlay_grid(["#    #" + gap + "#    #", " #### " + gap + " #### "], 15, 2)
+    left = [
+        " ###### ",
+        "#      #",
+        "#      #",
+        "#      #",
+        "#      #",
+        "#      #",
+        " ###### ",
+    ]
+    glasses = overlay_grid([a + " " + b for a, b in zip(left, left)], 17, 7)
+    glasses = list(glasses)
+    glasses[2] = glasses[2][:8] + "#" + glasses[2][9:]             # nose bridge
+    lens = ["RRTTTT", "RTTTTT", "TTTTTT", "TTTTTT", "TTTTTR"]
+    lenses = overlay_grid([row + "   " + row for row in lens], 15, 5)
     # cream backdrop hides the closed mouth underneath while the cat talks
     talk = overlay_grid([
         "C######C",
@@ -225,6 +230,7 @@ def main():
         "K": PALETTE["K"], ".": PALETTE["K"], "#": PALETTE["K"],
         "W": PALETTE["W"], "G": PALETTE["G"], "E": PALETTE["E"],
         "L": PALETTE["L"], "H": PALETTE["H"], "P": PALETTE["P"], "C": PALETTE["C"],
+        "T": PALETTE["T"], "R": PALETTE["R"],
     }
     draw_grid_png("cat", cat, cat_legend)
     draw_grid_png("tail", tail, cat_legend)
